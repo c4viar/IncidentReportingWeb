@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Water Safety Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 20px; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; }
+        img { width: 100px; height: auto; border-radius: 5px; margin-right: 20px; }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>🚨 Live Detection Feed</h1>
+    <div id="feed"></div>
+
+    <script>
+        async function loadData() {
+            const response = await fetch('/api/data');
+            const data = await response.json();
+            
+            const feed = document.getElementById('feed');
+            feed.innerHTML = ''; // Clear current list
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="Detection">
+                    <div>
+                        <h3>Person Detected</h3>
+                        <p>Time: ${item.timestamp}</p>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        // Refresh every 2 seconds
+        setInterval(loadData, 2000);
+        loadData();
+    </script>
+</body>
+</html>
